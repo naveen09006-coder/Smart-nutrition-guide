@@ -2,21 +2,21 @@
 Run: uvicorn main:app --reload   then open http://127.0.0.1:8000
 Food values are APPROXIMATE per 100 g (IFCT-2017 style). Replace with full IFCT/USDA import for production.
 Not medical advice."""
-import csv, hmac, io, json, difflib, logging, math, os, uuid, datetime as dt
+import base64, csv, hmac, io, json, difflib, logging, math, os, uuid, datetime as dt
 from pathlib import Path
 from typing import Literal
 from zoneinfo import ZoneInfo
-from fastapi import FastAPI, UploadFile, File, HTTPException, Depends, Header, Request
+from fastapi import FastAPI, UploadFile, File, Form, HTTPException, Depends, Header, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
-import auth, db, diversity, ml, reference
+import auth, complete, db, diversity, ml, reference, vision
 
 BASE = Path(__file__).parent
 TZ = ZoneInfo(os.getenv("APP_TZ", "Asia/Kolkata"))
 ADMIN_TOKEN = os.getenv("ADMIN_TOKEN", "")
 MAX_UPLOAD = 8 * 1024 * 1024
-UPLOADS = db.DATA_DIR / "uploads"
+PHOTO_LIMIT = int(os.getenv("PHOTO_LIMIT", "3000"))   # stored user photos (about 80 KB each in the database)
 FOODS_CSV = db.DATA_DIR / "foods.csv"
 app = FastAPI(title="NutriScan")
 db.init()
@@ -221,8 +221,7 @@ def day_variety(items):
 @app.get("/api/diversity")
 def variety(user=me):
     uid = user["id"]; p = get(uid)["profile"]
-    if p["sex"] != "F" or p["age"] > 49 or "pregnancy" in p["conditions"]:
-        return {"applies": False, "message": "This food-group check is shown for women aged 18-49 who are not pregnant."}
+    mddw = p["sex"] == "F" and p["age"] <= 49 and "pregnancy" not in p["conditions"]   # the FAO goal applies only here
     t = now().date(); days = {"today": t, "yesterday": t - dt.timedelta(days=1)}; out = {}
     with db.connect() as c:
         for key, d in days.items():
@@ -231,49 +230,11 @@ def variety(user=me):
     ok = allowed(p); _, _, preferred = lists(p["conditions"])
     missing = [{"group": diversity.GROUPS[g], "ideas": sorted((n for n in ok if g in (diversity.groups_for(n) or ())),
                 key=lambda n: (n not in preferred, n))[:3]} for g in diversity.GROUPS if g not in out["today"]["met"]]
-    return {"applies": True, "target": diversity.TARGET, "groups": diversity.GROUPS, **out,
+    return {"mddw": mddw, "target": diversity.TARGET, "groups": diversity.GROUPS, **out,
             "missing": [m for m in missing if m["ideas"]],
             "caveat": "Approximate: based on logged foods and typical ingredients. A group counts from 15 g a day of dishes containing it. "
-                      "FAO designed this measure for groups of people; it is not a personal diagnosis."}
-
-# ---------- State and national eating pattern (FAOSTAT household survey) ----------
-_DIET_FILE = BASE / "reference" / "india_diet.json"
-STATE_DIET = json.loads(_DIET_FILE.read_text(encoding="utf-8")) if _DIET_FILE.exists() else None
-
-_CONTEXT_FILE = BASE / "reference" / "india_context.json"
-INDIA_CONTEXT = json.loads(_CONTEXT_FILE.read_text(encoding="utf-8")) if _CONTEXT_FILE.exists() else None
-
-@app.get("/api/india-context")
-def india_context():
-    if not INDIA_CONTEXT: raise HTTPException(404, "National context data is not installed")
-    return {**INDIA_CONTEXT, "source": "FAO, FAOSTAT: Supply Utilization Accounts (Food and Diet), Food Security Data, and Cost and Affordability of a Healthy Diet. CC BY 4.0.",
-            "caveat": "National figures, not about you. Food supply is what was available per person, including household waste; it is not what people ate."}
-
-def survey_area(state):
-    """(survey area name, note) for an app state; (None, note) when the survey has no matching area."""
-    if state == "Telangana": return "ANDHRA PRADESH", "Telangana was part of Andhra Pradesh at the time of the survey."
-    area = state.upper()
-    if STATE_DIET and area in STATE_DIET["areas"]: return area, ""
-    return None, "No single survey figure for this selection, so only India is shown."
-
-@app.get("/api/state-compare")
-def state_compare(user=me):
-    if not STATE_DIET: raise HTTPException(404, "State comparison data is not installed")
-    uid = user["id"]; p = get(uid)["profile"]
-    # Last 7 finished days that have any meal logged. Today is left out because it is incomplete.
-    with db.connect() as c:
-        days = [r["day"] for r in c.all("SELECT DISTINCT day FROM meal_logs WHERE user_id = ? AND day < ? ORDER BY day DESC LIMIT 7", (uid, today()))]
-        rows = c.all("SELECT day, nutrients FROM meal_logs WHERE user_id = ? AND day >= ? AND day < ?", (uid, days[-1], today())) if days else []
-    areas = STATE_DIET["areas"]; india = areas["NATIONAL"]; area, note = survey_area(p["state"])
-    vals = [json.loads(r["nutrients"]) for r in rows]
-    compare = [{"nutrient": k, "you": round(sum(v[k] for v in vals)/len(days), 1) if days else None,
-                "state": areas[area]["nutrients"][k] if area else None, "india": india["nutrients"][k]}
-               for k in ("kcal","protein","fat","fiber","calcium","iron")]
-    foods = [{"group": g, "state": areas[area]["foods"].get(g) if area else None, "india": v} for g, v in india["foods"].items() if v >= 1]
-    return {"survey": STATE_DIET["survey"], "note": note, "state": p["state"], "days": len(days),
-            "from": days[-1] if days else None, "to": days[0] if days else None, "compare": compare, "foods": foods,
-            "source": "FAO, FAOSTAT: Household Consumption and Expenditure Surveys, Food and Diet. CC BY 4.0.",
-            "caveat": "Survey figures are old averages per person (all ages) of food households acquired, not recommended intakes. Your personal targets are above."}
+                      + ("The goal of 5 groups comes from an FAO measure designed for groups of women, not a personal diagnosis." if mddw
+                         else "The FAO goal of 5 groups is defined only for women aged 15-49, so no goal is shown for you.")}
 
 # Food guide per condition (general guidance, NOT medical advice; clinician must individualize)
 GUIDE = {
@@ -456,36 +417,79 @@ def food_detail(name: str):
     if not n: raise HTTPException(404, "Unknown food")
     return describe(n)
 
-def store_photo(user, data, preds, version):
-    """Keep a copy for model training only for users who opted in. Re-encoding removes EXIF/GPS data."""
-    try:
-        from PIL import Image, ImageOps
-        img = ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB"); img.thumbnail((1024, 1024))
-    except Exception:
-        raise HTTPException(400, "That file is not a readable image")
-    pid = uuid.uuid4().hex; (UPLOADS / user).mkdir(parents=True, exist_ok=True)
-    rel = f"{user}/{pid}.jpg"; img.save(UPLOADS / rel, "JPEG", quality=90)
+def store_photo(user, features, jpeg, preds, version):
+    """Keeps a small copy for learning, only for users who opted in. Returns its id, or None when storage is full."""
+    pid = uuid.uuid4().hex
     with db.connect() as c:
+        old = (now() - dt.timedelta(days=7)).isoformat()      # photos never matched to a food are dropped
+        c.run("DELETE FROM feedback WHERE status = 'pending' AND created_at < ?", (old,))
+        if c.one("SELECT COUNT(*) AS n FROM feedback")["n"] >= PHOTO_LIMIT: return None
         c.run("INSERT INTO feedback VALUES (?,?,?,?,?,?,?,?)",
-              (pid, user, rel, json.dumps(preds), version, None, "pending", now().isoformat()))
+              (pid, user, "", json.dumps(preds), version, None, "pending", now().isoformat()))
+        c.run("INSERT INTO photo_data VALUES (?,?,?)", (pid, features, base64.b64encode(jpeg).decode()))
     return pid
 
+def examples():
+    """(food, features) of confirmed photos from opted-in users, plus the team's own example photos."""
+    with db.connect() as c:
+        rows = c.all("SELECT f.label, p.features FROM photo_data p JOIN feedback f ON f.id = p.id "
+                     "JOIN users u ON u.id = f.user_id WHERE f.status = 'labelled' AND u.train_consent = 1")
+        rows += c.all("SELECT label, features FROM photo_seed")
+    return [(r["label"], r["features"]) for r in rows if known(r["label"])]
+
+def match_food(label):
+    n = known(label)
+    if n: return n
+    if label in ("rice", "steamed rice", "boiled rice", "white rice", "plain rice"): return "cooked rice"
+    m = difflib.get_close_matches(label, F.keys(), n=1, cutoff=0.85)
+    if m: return m[0]
+    words = set(label.split())
+    part = sorted((n for n in F if set(n.split()) <= words), key=len)    # "masala dosa with chutney" -> longest app dish inside it
+    if part: return part[-1]
+    found = next(iter(reference.search(label, 1)), None)
+    if found: return found
+    return next((food for word, food in (("dosa", "plain dosa"), ("idli", "idli"), ("roti", "chapati"), ("sambhar", "sambar"),
+                                         ("dal", "dal (cooked)"), ("rice", "cooked rice")) if word in label.split()), None)
+
+@app.get("/api/photo-info")
+def photo_info(user=me):
+    return {"external": vision.external_enabled(), "examples": len(examples())}
+
 @app.post("/api/analyze")
-def analyze(file: UploadFile = File(...), user=me):
-    """Returns candidate foods + default portion. User confirms/edits via /api/log."""
+def analyze(file: UploadFile = File(...), external_ok: bool = Form(False), user=me):
+    """Returns candidate foods + portions. The user confirms or edits via /api/log."""
     auth.throttle("photo:" + user["id"], 60)
     data = file.file.read(MAX_UPLOAD + 1)
     if len(data) > MAX_UPLOAD: raise HTTPException(413, "Photo is larger than 8 MB")
-    version, preds, available = ml.classify(data); out = []
-    for label, score in preds:
-        m = difflib.get_close_matches(label, F.keys(), n=1, cutoff=0.5)
-        name = m[0] if m else next(iter(reference.search(label, 1)), None)
-        if name:
-            d = describe(name); out.append({"food": name, "confidence": round(score,2), "grams": d["serving_g"], **{k: d[k] for k in KEYS}})
-    photo_id = store_photo(user["id"], data, preds, version) if user["train_consent"] else None
-    msg = "" if out else ("No match: pick the food manually." if available else "Photo recognition is not available yet: pick the food manually.")
-    return {"candidates": out, "message": msg, "photo_id": photo_id, "model_version": version,
-            "note": "Portion is a default estimate; adjust grams. Hidden oil/ghee not visible."}
+    try: img, jpeg = vision.prepare(data, 768); feats = vision.features(img); small = vision.prepare(jpeg, 512)[1]
+    except Exception: raise HTTPException(400, "That file is not a readable image")
+    found, problem, version, seen, unknown = [], "", "memory", set(), []
+    def add(label, grams, confidence, source):
+        name = match_food(label)
+        if not name: unknown.append(label); return
+        if name in seen: return
+        seen.add(name); grams = round(grams) if grams >= 5 else describe(name)["serving_g"]
+        found.append({"food": name, "seen_as": label, "confidence": round(confidence, 2), "source": source,
+                      "grams": grams, **{k: v for k, v in full_nutrients(name, grams).items() if k in KEYS}})
+    if vision.external_enabled() and external_ok:
+        version = vision.MODEL
+        try:
+            for label, grams, conf in vision.gemini(jpeg, list(F)): add(label, grams, conf, "AI")
+        except RuntimeError as e: problem = str(e)
+    learned = vision.recall(feats, examples())
+    for label, score in learned: add(label, 0, score, "similar photo")
+    local_version, preds, _ = ml.classify(data)        # optional on-server model, if installed
+    if preds: version = local_version
+    for label, score in preds: add(label, 0, score, "model")
+    consent = bool(user["train_consent"])
+    pid = store_photo(user["id"], feats, small, [(c["food"], c["confidence"]) for c in found], version) if consent else None
+    if found: msg = problem or ("Also seen, but not in the food list: " + ", ".join(unknown) + "." if unknown else "")
+    else:
+        msg = (problem or "No food recognised.") + " Search for the food below, enter grams and tap Add."
+        if pid: msg += " The app will remember this photo with the food you add."
+        elif not consent: msg += " To let the app learn from your photos, tick the photo option in My account."
+    return {"candidates": found, "message": msg.strip(), "photo_id": pid, "model_version": version,
+            "note": "Portions are estimates; adjust grams. Hidden oil/ghee is not visible."}
 
 class Log(BaseModel):
     food: str = Field(max_length=250); grams: float = Field(gt=0, le=3000)
@@ -540,6 +544,34 @@ def suggest(n: int = 5, user=me):
         scored.append((score, name, s))
     scored.sort(reverse=True)
     return {"remaining": rem, "fruit_left_g": max(fruit_rem, 0), "suggestions": [{"food": n_, "serving_g": F[n_][7], **s} for _, n_, s in scored[:n]]}
+
+@app.get("/api/complete")
+def complete_day(user=me):
+    """What to eat for the rest of today to get close to the targets."""
+    uid = user["id"]; p = get(uid)["profile"]; d = build_dashboard(uid); t = d["targets"]
+    eaten = {**d["consumed"], "fruit": d["fruit_g"]}; pool = set(allowed(p))
+    if STATES.get(p.get("state") or "", "andhra") != "andhra": pool -= {"gongura dal", "tomato pappu"}
+    reg_ = region(p.get("state")); local = set(reg_["breakfast"]) | set(reg_["lunch"]) | set(reg_["dinner"]) | set(reg_["alt"])
+    had = {i["food"] for i in d["items"]}; had_groups = set(day_variety(d["items"])["met"])
+    if "kidney" in p["conditions"]: pool = set()   # potassium, phosphorus and fluid limits are not modelled: never auto-suggest
+    hour = now().hour; room = complete.budget(hour, t["kcal"], eaten["kcal"])
+    items, added = complete.fill(t, eaten, F, pool, FRUITS, nut, hour, had, had_groups, lists(p["conditions"])[2], local)
+    items = complete.assign_meals(items, hour, F)
+    rows = []
+    for k, (label, unit, _) in complete.NUTRIENTS.items():
+        target = t["fruit_g" if k == "fruit" else k]
+        rows.append({"key": k, "label": label, "unit": unit, "target": target, "eaten": round(eaten[k], 1),
+                     "added": added[k], "short": round(max(target - eaten[k] - added[k], 0), 1)})
+    left = t["kcal"] - eaten["kcal"]; short = [r["label"].lower() for r in rows if r["short"] > .15*r["target"]]
+    if left <= 50: msg = "You have reached today's calorie target. There is no need to eat more to fill other gaps; plan them into tomorrow."
+    elif "kidney" in p["conditions"]: msg = ("With kidney disease, food choices depend on your potassium, phosphorus, protein and fluid limits, "
+                                             "so the app does not suggest foods. Ask your nephrologist or renal dietitian.")
+    elif not items: msg = "No suitable foods fit what is left today with your diet, allergies and conditions."
+    elif short: msg = "These foods bring you closer to your targets. Still short afterwards: " + ", ".join(short) + "."
+    else: msg = "Eating these brings you close to all of today's targets."
+    if items and room < left - 100:
+        msg += f" Only {', '.join(complete.meals_ahead(hour))} left today, so these cover about {round(room)} kcal, a sensible amount, not the whole gap."
+    return {"items": items, "rows": rows, "message": msg, "budget_kcal": round(room)}
 
 @app.get("/api/alerts")
 def alerts(user=me):
@@ -684,8 +716,7 @@ def whoami(user=me):
     return {"username": user["username"], "train_consent": bool(user["train_consent"]), "has_profile": bool(has)}
 
 def delete_photos(c, uid):
-    for row in c.all("SELECT image FROM feedback WHERE user_id = ?", (uid,)): (UPLOADS / row["image"]).unlink(missing_ok=True)
-    c.run("DELETE FROM feedback WHERE user_id = ?", (uid,))
+    c.run("DELETE FROM feedback WHERE user_id = ?", (uid,))   # the stored images cascade
 
 @app.put("/api/me/consent")
 def set_consent(body: Consent, user=me):
@@ -710,8 +741,6 @@ def export(user=me):
 def erase(uid):
     with db.connect() as c:
         delete_photos(c, uid); c.run("DELETE FROM users WHERE id = ?", (uid,))   # other tables cascade
-    try: (UPLOADS / uid).rmdir()
-    except OSError: pass
 
 @app.post("/api/me/delete")
 def delete_account(body: Confirm, user=me):
@@ -731,6 +760,7 @@ def stats(ok=Depends(admin)):
         n = lambda sql: c.one(sql)["n"]
         return {"users": n("SELECT COUNT(*) AS n FROM users"), "meal_logs": n("SELECT COUNT(*) AS n FROM meal_logs"),
                 "photos": c.all("SELECT status, COUNT(*) AS n FROM feedback GROUP BY status"),
+                "example_photos": n("SELECT COUNT(*) AS n FROM photo_seed"), "photo_ai": vision.MODEL if vision.external_enabled() else None,
                 "foods": len(F), "models": ml.registry()}
 
 @app.post("/api/admin/foods")

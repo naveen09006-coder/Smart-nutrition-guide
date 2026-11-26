@@ -1,7 +1,7 @@
 # NutriScan: deployment and maintenance guide
 
     Android app (WebView)  --HTTPS-->  Caddy  -->  FastAPI app  -->  PostgreSQL
-    Web browser            --HTTPS-->                 |-- /data: photos, models, foods.csv
+    Web browser            --HTTPS-->                 |-- /data: models, foods.csv
 
 ## 1. Run on your computer
     pip install -r requirements.txt
@@ -31,6 +31,8 @@ practise a restore:
 
 After restoring an old backup, delete again any accounts whose owners had asked for deletion since that date.
 
+Free-cloud walkthrough (Oracle Cloud, free domain, signed release build): [docs/DEPLOY_ORACLE.md](docs/DEPLOY_ORACLE.md).
+
 ## 3. Android app
 Option A, no software to install: push this folder to a **private** GitHub repository (the folder is the
 repository root), open Actions > "Android APK" > Run workflow, enter your https address, download the APK.
@@ -53,7 +55,8 @@ It needs an internet connection.
 - Provide a reviewer login. A thin website wrapper can be questioned under Play's minimum-functionality rules.
 
 ## 4. What is saved
-Accounts (hashed passwords), profile, weight history, meals, workouts, and meal photos **only with opt-in**.
+Accounts (hashed passwords), profile, weight history, meals, workouts, and small copies of meal photos **only with
+opt-in** (all in the database).
 Users can export and delete their data in the app. Turning photo sharing off deletes stored photos.
 Forgotten password: `docker compose exec app python admin.py reset-password NAME` (verify identity first).
 
@@ -79,29 +82,39 @@ potassium, phosphorus, sugars, saturated fat, cholesterol, vitamin C, folate and
   `python build_reference.py NUTRIENTS.xlsx FOODS.xlsx PORTIONS.xlsx --release 2023-2025`, test, redeploy.
 - Credit: U.S. Department of Agriculture, Agricultural Research Service. FoodData Central, https://fdc.nal.usda.gov/ (public domain, CC0 1.0).
 
-### FAOSTAT state comparison
-`reference/india_diet.json` holds India's 2011-12 household survey (national and state averages) from FAOSTAT
-"Household Consumption and Expenditure Surveys: Food and Diet". It is shown for context only and changes no
-targets, plans or warnings. Telangana uses the Andhra Pradesh figure. When FAOSTAT publishes a newer India survey:
-`python build_state_diet.py DOWNLOADED.zip`, test, redeploy (update the expected values in the test).
-Credit (CC BY 4.0): FAO. FAOSTAT: Household Consumption and Expenditure Surveys, Food and Diet. https://www.fao.org/faostat/
-
-### FAOSTAT national context
-`reference/india_context.json` holds India's food supply (first and latest year) and three health indicators, for
-education only. Refresh when FAO updates the files:
-`python build_india_context.py SUA_FOOD_AND_DIET.zip FOOD_SECURITY.zip`, update the expected test values, redeploy.
-Credit (CC BY 4.0): FAO. FAOSTAT: Supply Utilization Accounts (Food and Diet); Food Security Data. https://www.fao.org/faostat/
-
-### Food variety check (MDD-W)
-Women aged 18-49 who are not pregnant see how many of FAO's 10 food groups they logged (goal: 5 or more, 15 g per group).
-The dish-to-group list in `diversity.py` is approximate; a dietitian should review it (including peanuts, counted as nuts).
-Foods added by `foods.csv` and many library foods are not classified. See
+### Food variety today
+Every user sees how many of FAO's 10 food groups they logged (a group counts from 15 g). The goal of 5 or more is shown
+only to women aged 18-49 who are not pregnant, because FAO's measure (MDD-W) is defined for women of reproductive age.
+The dish-to-group list in `diversity.py` is approximate; a dietitian should review it. Foods added by `foods.csv` and
+many library foods are not classified.
 https://www.fao.org/nutrition/assessment/tools/minimum-dietary-diversity-women/en
 
-The healthy-diet cost shown under "India today" comes from FAOSTAT "Cost and Affordability of a Healthy Diet".
-`build_india_context.py` now takes that zip as its third file.
+### "Eat next" suggestions
+`complete.py` picks app foods and portions that fill what is left of today's targets without passing the calorie
+target (small tolerance), respecting diet, allergies and condition lists. For kidney disease no foods are suggested. It is a simple automatic rule, not a
+dietitian's plan: have it reviewed. Targets that cannot be met with the remaining calories are named.
 
-## 6. Updating the photo model
+## 6. Photo recognition
+
+Two methods work together, with no extra server memory:
+
+**Google AI (recognises new photos).** Create a key at https://aistudio.google.com, set `GEMINI_API_KEY` on the
+server and restart. `GEMINI_MODEL` selects the model (Google retires models, so update it when needed). Users must
+tick a box before photos are sent. On Google's unpaid service, submitted content may be used by Google and read by
+reviewers; for real users, enable billing (paid service) and state this in the privacy notice.
+Check current terms: https://ai.google.dev/gemini-api/terms
+
+**Photo memory (learns from your data).** A new photo is compared with photos whose food is known: opted-in users'
+confirmed photos and your own examples. It judges colour, layout and texture only, so look-alike dishes can be
+confused. Add many varied photos per dish. To add your own, from a computer with `requirements.txt` installed and
+`DATABASE_URL` set to the server's database:
+
+    python admin.py import-photos dataset        # dataset/<food name exactly as in the app>/*.jpg
+
+Photos are stored in the database (at most `PHOTO_LIMIT` user photos, default 3000, about 80 KB each).
+`PHOTO_MATCH` (default 0.86) sets how similar a photo must be; raise it if wrong suggestions appear.
+
+### Optional: your own model on a larger server
 Set `INSTALL_ML=true` in `.env` and rebuild (first recognition downloads the base model; check its licence).
 The base Food-101 model has few Indian dishes, so train your own:
 
@@ -110,6 +123,8 @@ The base Food-101 model has few Indian dishes, so train your own:
 2. Export and **review by eye** (remove wrong labels, faces, documents):
 
        docker compose exec app python admin.py export-training /data/export-2027-01
+
+   (or run `python admin.py export-training export-2027-01` with `DATABASE_URL` set).
 
 3. Train, preferably on a separate GPU machine with `pip install -r requirements.txt -r requirements-ml.txt`:
 

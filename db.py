@@ -26,6 +26,10 @@ CREATE INDEX IF NOT EXISTS ix_work_user_day ON workouts (user_id, day);
 CREATE TABLE IF NOT EXISTS feedback (id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   image TEXT NOT NULL, predictions TEXT NOT NULL, model_version TEXT NOT NULL, label TEXT, status TEXT NOT NULL,
   created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS photo_data (id TEXT PRIMARY KEY REFERENCES feedback(id) ON DELETE CASCADE,
+  features TEXT NOT NULL, jpeg TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS photo_seed (id TEXT PRIMARY KEY, label TEXT NOT NULL, features TEXT NOT NULL, jpeg TEXT NOT NULL,
+  created_at TEXT NOT NULL);
 """
 
 class Conn:

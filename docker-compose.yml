@@ -21,6 +21,9 @@ services:
       DATABASE_URL: postgresql://nutriscan:${DB_PASSWORD}@db:5432/nutriscan
       ADMIN_TOKEN: ${ADMIN_TOKEN:-}
       APP_TZ: ${APP_TZ:-Asia/Kolkata}
+      REGISTER_LIMIT: ${REGISTER_LIMIT:-30}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
     volumes: [appdata:/data]
     depends_on:
       db:

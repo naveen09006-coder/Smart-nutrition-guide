@@ -68,39 +68,65 @@ al = call("GET", "/api/alerts", c)["alerts"]; check(any("Sodium is about" in x["
 plan2 = call("GET", "/api/plan?days=7", c)["plan"]; check(all("," not in i["food"] for d in plan2 for m in d["meals"] for i in m["items"]), "plans use app foods only")
 call("POST", "/api/me/delete", c, json={"password": PW})
 
-# State comparison
-e = call("POST", "/api/auth/register", json=reg("dina" + tag))["token"]
-call("GET", "/api/state-compare", e, code=404)
-for state, has, note in (("Karnataka", True, False), ("Telangana", True, True), ("Northeast (other states)", False, True)):
-    call("POST", "/api/profile", e, json={**prof, "state": state}); s = call("GET", "/api/state-compare", e)
-    check((s["compare"][0]["state"] is not None) == has and bool(s["note"]) == note, f"survey area {state}")
-call("POST", "/api/log", e, json={"food": "idli", "grams": 100})
-s = call("GET", "/api/state-compare", e); check(s["days"] == 0 and s["compare"][0]["you"] is None and s["compare"][0]["india"] == 2112, "today excluded")
-for st in call("GET", "/api/states"):
-    call("POST", "/api/profile", e, json={**prof, "state": st["state"]})
-    check(st["state"] == "Northeast (other states)" or call("GET", "/api/state-compare", e)["compare"][0]["state"], "mapped " + st["state"])
-call("POST", "/api/me/delete", e, json={"password": PW})
-
-# National context
-x = call("GET", "/api/india-context"); h = {i["label"]: i["percent"] for i in x["health"]}
-check(h["Anaemia among women aged 15-49"] == 53.7 and h["Obesity among adults (18+)"] == 8 and x["last_year"] == "2024", f"context {h}")
-check(next(s for s in x["supply"] if s["nutrient"].startswith("Calcium"))["last"] == 848, "supply figure")
-
-# Food variety and diet cost
-cost = call("GET", "/api/india-context")["diet_cost"]; check(cost["rupees_per_day"] == 81.4 and cost["unaffordable_percent"] == 35.5, f"cost {cost}")
+# Food variety (all adults; FAO goal for women 18-49 only)
 w = call("POST", "/api/auth/register", json=reg("esha" + tag))["token"]
 base = dict(age=30, sex="F", height_cm=160, weight_kg=60, diet="veg", allergies=["milk"])
 for change in ({"sex": "M"}, {"age": 50}, {"conditions": ["pregnancy"]}):
-    call("POST", "/api/profile", w, json={**base, **change}); check(call("GET", "/api/diversity", w)["applies"] is False, f"not applicable {change}")
-call("POST", "/api/profile", w, json=base); v = call("GET", "/api/diversity", w); check(v["applies"] and v["today"]["score"] == 0, "empty")
+    call("POST", "/api/profile", w, json={**base, **change}); v = call("GET", "/api/diversity", w)
+    check(v["mddw"] is False and "today" in v, f"shown without goal {change}")
+call("POST", "/api/profile", w, json=base); v = call("GET", "/api/diversity", w); check(v["mddw"] and v["today"]["score"] == 0, "empty")
 ideas = {i for m in v["missing"] for i in m["ideas"]}; check(not ideas & {"milk", "curd", "paneer", "boiled egg", "chicken curry"}, f"ideas respect diet and allergy {ideas}")
-for food, grams in (("idli", 120), ("spinach sabzi", 100), ("mango", 100), ("almonds", 10), ("guava", 14), ("jalebi", 50), ("pizza, cheese, from frozen, thin crust", 100)):
-    r = requests.post(B + "/api/log", headers={"Authorization": "Bearer " + w}, json={"food": food, "grams": grams})
-    if r.status_code != 200: check(food.startswith("pizza"), r.text)
+for food, grams in (("idli", 120), ("spinach sabzi", 100), ("mango", 100), ("almonds", 10), ("guava", 14), ("jalebi", 50)):
+    call("POST", "/api/log", w, json={"food": food, "grams": grams})
 v = call("GET", "/api/diversity", w)["today"]; check(set(v["met"]) == {"grain", "pulse", "leafy", "vita"} and v["score"] == 4, f"15 g rule {v}")
-call("POST", "/api/log", w, json={"food": "almonds", "grams": 6}); call("POST", "/api/log", w, json={"food": "Bananas, raw" if False else "banana, raw", "grams": 80})
+call("POST", "/api/log", w, json={"food": "almonds", "grams": 6}); call("POST", "/api/log", w, json={"food": "banana, raw", "grams": 80})
 v = call("GET", "/api/diversity", w)["today"]; check({"nut", "fruit"} <= set(v["met"]) and v["score"] == 6, f"amounts add up {v}")
 call("POST", "/api/me/delete", w, json={"password": PW})
+for gone in ("/api/state-compare", "/api/india-context"): call("GET", gone, code=404)
+
+# Eat next: fills the gaps within calories, diet, allergies and conditions
+import itertools
+n_ = 0
+for sex, diet, conds, allg, state in itertools.product("MF", ("veg", "egg", "nonveg"),
+        ([], ["diabetes"], ["kidney"], ["hypertension", "cholesterol"]), ([], ["milk", "peanuts"]), ("Andhra Pradesh", "Punjab")):
+    n_ += 1
+    if n_ % 8 == 1:
+        u = call("POST", "/api/auth/register", json=reg(f"eat{n_}{tag}"))["token"]
+    call("POST", "/api/profile", u, json=dict(age=35, sex=sex, height_cm=165, weight_kg=65, diet=diet, conditions=conds, allergies=allg, state=state))
+    e = call("GET", "/api/complete", u); rows = {r["key"]: r for r in e["rows"]}; names = {i["food"] for i in e["items"]}
+    if "kidney" in conds: check(not e["items"] and "nephrologist" in e["message"], "no automatic kidney suggestions"); continue
+    check(e["items"] and rows["kcal"]["eaten"] + rows["kcal"]["added"] <= rows["kcal"]["target"]*1.031, f"calories {rows['kcal']}")
+    check(.65*e["budget_kcal"] <= rows["kcal"]["added"] <= 1.031*e["budget_kcal"], f"uses the budget {conds} {e['budget_kcal']} {rows['kcal']}")
+    check(rows["protein"]["added"] <= rows["protein"]["target"]*1.51, "protein cap")
+    if allg: check(not names & {"milk", "paneer", "curd", "buttermilk", "peanuts", "curd rice", "kadhi", "vegetable raita"}, f"allergy {names}")
+    if diet == "veg": check(not names & {"boiled egg", "egg curry", "chicken curry", "fish curry"}, "veg")
+    if diet == "egg": check(not names & {"chicken curry", "fish curry"}, "egg diet")
+    if "diabetes" in conds: check(not names & {"jalebi", "dates", "banana", "cooked rice", "mango"}, f"diabetes {names}")
+call("POST", "/api/log", u, json={"food": "jalebi", "grams": 1000})
+e = call("GET", "/api/complete", u); check(not e["items"] and "calorie target" in e["message"], "no food when calories used")
+
+# Photo memory learns from confirmed, opted-in photos
+from PIL import ImageDraw
+def plate(base, dot, seed):
+    import random
+    r = random.Random(seed); im = Image.new("RGB", (400, 300), base); d = ImageDraw.Draw(im)
+    for _ in range(90):
+        x, y, s = r.randint(40, 360), r.randint(30, 270), r.randint(5, 14); d.ellipse((x, y, x+s, y+s), fill=dot)
+    out = io.BytesIO(); im.save(out, "JPEG"); return out.getvalue()
+t1 = call("POST", "/api/auth/register", json=reg("teach" + tag, train_consent=True))["token"]
+t2 = call("POST", "/api/auth/register", json=reg("other" + tag))["token"]
+for tk in (t1, t2): call("POST", "/api/profile", tk, json=base)
+first = up(t1, plate((200, 160, 40), (120, 60, 10), 1)); check(first["photo_id"], "stored")
+call("POST", "/api/log", t1, json={"food": "sambar", "grams": 150, "photo_id": first["photo_id"]})
+call("POST", "/api/log", t1, json={"food": "spinach sabzi", "grams": 100, "photo_id": up(t1, plate((30, 110, 35), (10, 60, 15), 2))["photo_id"]})
+got = up(t2, plate((200, 160, 40), (120, 60, 10), 7))
+check(got["candidates"][0]["food"] == "sambar" and got["candidates"][0]["source"] == "similar photo" and got["photo_id"] is None, f"learned {got}")
+check(up(t2, plate((30, 110, 35), (10, 60, 15), 9))["candidates"][0]["food"] == "spinach sabzi", "learned second dish")
+check(all(c["food"] not in ("sambar", "spinach sabzi") for c in up(t2, plate((40, 60, 200), (230, 230, 250), 3))["candidates"]), "unlike photo")
+check(call("GET", "/api/photo-info", t2)["examples"] >= 2, "examples counted")
+call("PUT", "/api/me/consent", t1, json={"train_consent": False})
+check(up(t2, plate((200, 160, 40), (120, 60, 10), 8))["candidates"] == [], "withdrawal removes learning")
+call("POST", "/api/me/delete", t1, json={"password": PW}); call("POST", "/api/me/delete", t2, json={"password": PW})
 
 call("GET", "/api/admin/stats", code=403); call("GET", "/api/admin/stats", code=403, headers={"X-Admin-Token": "bad"})
 call("GET", "/api/admin/stats", headers=ADM)
