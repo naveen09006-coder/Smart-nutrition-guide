@@ -9,6 +9,8 @@ KEY = os.getenv("GEMINI_API_KEY", "").strip()
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
 MATCH = float(os.getenv("PHOTO_MATCH", "0.86"))   # least similarity for a remembered photo to count
 
+SAME = float(os.getenv("PHOTO_SAME", "0.93"))     # similarity at which a user's removal applies to a new photo
+
 def external_enabled(): return bool(KEY)
 
 def prepare(data: bytes, side=512):
@@ -48,14 +50,28 @@ def similarity(a, b) -> float:
     place = 1 - sum(abs(x - y) for x, y in zip(g1, g2))/(255*len(g1))
     return .6*_cos(c1, c2) + .25*place + .15*_cos(e1, e2)
 
-def recall(query: str, examples, k=7, top=3):
-    """examples: (label, features). Returns [(label, similarity)] for the closest confirmed photos."""
+def recall(query: str, examples, k=7, top=5):
+    """examples: (confirmed foods separated by |, features), one per photo. Returns [(food, similarity)] from the closest ones."""
     near = sorted(((similarity(query, f), label) for label, f in examples), reverse=True)[:k]
     votes, best = {}, {}
-    for s, label in near:
+    for s, labels in near:
         if s < MATCH: continue
-        votes[label] = votes.get(label, 0) + (s - MATCH + .02); best[label] = max(best.get(label, 0), s)
-    return [(label, round(best[label], 2)) for label in sorted(votes, key=votes.get, reverse=True)[:top]]
+        for label in labels.split("|"):
+            votes[label] = votes.get(label, 0) + (s - MATCH + .02); best[label] = max(best.get(label, 0), s)
+    if not votes: return []
+    least = .4*max(votes.values())
+    return [(label, round(best[label], 2)) for label in sorted(votes, key=votes.get, reverse=True) if votes[label] >= least][:top]
+
+def mistakes(query: str, history, close=SAME):
+    """history: (confirmed foods, suggested foods, features). Foods that users removed from very similar photos
+    more often than they kept them."""
+    removed, kept = {}, {}
+    for labels, suggested, f in history:
+        if similarity(query, f) < close: continue
+        right = set(labels.split("|"))
+        for food in right: kept[food] = kept.get(food, 0) + 1
+        for food in set(suggested) - right: removed[food] = removed.get(food, 0) + 1
+    return {food for food, n in removed.items() if n > kept.get(food, 0)}
 
 # ---------- Gemini ----------
 def gemini(jpeg: bytes, food_names):

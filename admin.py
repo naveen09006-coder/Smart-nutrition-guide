@@ -59,6 +59,9 @@ def export_training(out):
         rows = c.all("SELECT f.id, f.label, p.jpeg FROM feedback f JOIN users u ON u.id = f.user_id JOIN photo_data p ON p.id = f.id "
                      "WHERE f.status = 'labelled' AND u.train_consent = 1")
         rows += c.all("SELECT id, label, jpeg FROM photo_seed")
+    mixed = sum("|" in r["label"] for r in rows)
+    rows = [r for r in rows if "|" not in r["label"]]     # the classifier trainer needs one dish per photo
+    if mixed: print("Left out", mixed, "photos that show several foods")
     for r in rows:
         d = out / r["label"].replace("/", "-"); d.mkdir(parents=True, exist_ok=True)
         (d / f"{r['id']}.jpg").write_bytes(base64.b64decode(r["jpeg"]))

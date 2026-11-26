@@ -88,7 +88,7 @@ def parse_foods(text):
             nm = r["name"].strip().lower()
             vals = [float(r[k]) for k in ("kcal","protein","carb","fat","fiber","iron","calcium","serving_g")]
             diet = (r.get("diet") or "veg").strip(); meals = (r.get("meals") or "").strip()
-            if not nm or any(c in nm for c in "<>\"'`&"): raise ValueError("bad name")
+            if not nm or any(c in nm for c in "<>\"'`&|"): raise ValueError("bad name")
             if not all(math.isfinite(v) and v >= 0 for v in vals) or vals[0] > 950 or vals[7] <= 0: raise ValueError("number out of range")
             if diet not in ("veg","egg","nonveg") or set(meals) - set("blsd"): raise ValueError("bad diet/meals")
         except (KeyError, TypeError, AttributeError, ValueError) as e:
@@ -429,13 +429,17 @@ def store_photo(user, features, jpeg, preds, version):
         c.run("INSERT INTO photo_data VALUES (?,?,?)", (pid, features, base64.b64encode(jpeg).decode()))
     return pid
 
-def examples():
-    """(food, features) of confirmed photos from opted-in users, plus the team's own example photos."""
+def photo_history():
+    """Confirmed photos: (foods kept separated by |, foods that were suggested, features). Opted-in users and the team's own."""
     with db.connect() as c:
-        rows = c.all("SELECT f.label, p.features FROM photo_data p JOIN feedback f ON f.id = p.id "
+        rows = c.all("SELECT f.label, f.predictions, p.features FROM photo_data p JOIN feedback f ON f.id = p.id "
                      "JOIN users u ON u.id = f.user_id WHERE f.status = 'labelled' AND u.train_consent = 1")
-        rows += c.all("SELECT label, features FROM photo_seed")
-    return [(r["label"], r["features"]) for r in rows if known(r["label"])]
+        rows += c.all("SELECT label, '[]' AS predictions, features FROM photo_seed")
+    out = []
+    for r in rows:
+        labels = "|".join(n for n in r["label"].split("|") if known(n))
+        if labels: out.append((labels, [x[0] for x in json.loads(r["predictions"])], r["features"]))
+    return out
 
 def match_food(label):
     n = known(label)
@@ -453,7 +457,7 @@ def match_food(label):
 
 @app.get("/api/photo-info")
 def photo_info(user=me):
-    return {"external": vision.external_enabled(), "examples": len(examples())}
+    return {"external": vision.external_enabled(), "examples": len(photo_history())}
 
 @app.post("/api/analyze")
 def analyze(file: UploadFile = File(...), external_ok: bool = Form(False), user=me):
@@ -476,11 +480,14 @@ def analyze(file: UploadFile = File(...), external_ok: bool = Form(False), user=
         try:
             for label, grams, conf in vision.gemini(jpeg, list(F)): add(label, grams, conf, "AI")
         except RuntimeError as e: problem = str(e)
-    learned = vision.recall(feats, examples())
+    history = photo_history()
+    learned = vision.recall(feats, [(labels, f) for labels, _, f in history])
     for label, score in learned: add(label, 0, score, "similar photo")
     local_version, preds, _ = ml.classify(data)        # optional on-server model, if installed
     if preds: version = local_version
     for label, score in preds: add(label, 0, score, "model")
+    wrong = vision.mistakes(feats, history)             # suggestions users have removed from near-identical photos
+    found = [c for c in found if c["food"] not in wrong]
     consent = bool(user["train_consent"])
     pid = store_photo(user["id"], feats, small, [(c["food"], c["confidence"]) for c in found], version) if consent else None
     if found: msg = problem or ("Also seen, but not in the food list: " + ", ".join(unknown) + "." if unknown else "")
@@ -507,6 +514,34 @@ def log(l: Log, user=me):
             c.run("UPDATE feedback SET status = CASE WHEN label IS NULL OR label = ? THEN 'labelled' ELSE 'mixed' END, "
                   "label = COALESCE(label, ?) WHERE id = ? AND user_id = ? AND status <> 'mixed'", (food, food, l.photo_id, uid))
     res = build_dashboard(uid); res["warnings"] = check(p, food, l.grams); return res
+
+class Item(BaseModel):
+    food: str = Field(max_length=250); grams: float = Field(gt=0, le=3000)
+
+class PhotoMeal(BaseModel):
+    items: list[Item] = Field(min_length=1, max_length=12)
+    meal: Literal["breakfast","lunch","snack","dinner"] = "lunch"; photo_id: str | None = None
+
+@app.post("/api/photo/confirm")
+def confirm_photo(m: PhotoMeal, user=me):
+    """Saves the foods the user kept or added for one photo. That corrected list is what the app learns."""
+    uid = user["id"]; p = get(uid)["profile"]; foods = []
+    for it in m.items:
+        food = known(it.food)
+        if not food: raise HTTPException(404, f"Unknown food: {it.food}. Pick one from the list")
+        foods.append((food, it.grams))
+    learned = False
+    with db.connect() as c:      # one transaction: all foods are saved, or none
+        for food, grams in foods:
+            c.run("INSERT INTO meal_logs VALUES (?,?,?,?,?,?,?,?)",
+                  (uuid.uuid4().hex, uid, today(), now().strftime("%H:%M"), m.meal, food, grams, json.dumps(full_nutrients(food, grams))))
+        if m.photo_id:
+            label = "|".join(dict.fromkeys(f for f, _ in foods))
+            learned = c.run("UPDATE feedback SET status = 'labelled', label = ? WHERE id = ? AND user_id = ? AND status = 'pending'",
+                            (label, m.photo_id, uid)).rowcount == 1
+    res = build_dashboard(uid)
+    res["warnings"] = list({w["msg"]: w for food, grams in foods for w in check(p, food, grams)}.values())
+    res["learned"] = learned; return res
 
 @app.delete("/api/log/{item_id}")
 def del_log(item_id: str, user=me):

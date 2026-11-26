@@ -128,6 +128,30 @@ call("PUT", "/api/me/consent", t1, json={"train_consent": False})
 check(up(t2, plate((200, 160, 40), (120, 60, 10), 8))["candidates"] == [], "withdrawal removes learning")
 call("POST", "/api/me/delete", t1, json={"password": PW}); call("POST", "/api/me/delete", t2, json={"password": PW})
 
+# Correcting a photo: remove wrong foods, add right ones, and learn from that
+t1 = call("POST", "/api/auth/register", json=reg("fix" + tag, train_consent=True))["token"]
+t2 = call("POST", "/api/auth/register", json=reg("look" + tag, train_consent=True))["token"]
+for tk in (t1, t2): call("POST", "/api/profile", tk, json=base)
+pic = lambda seed: plate((150, 30, 90), (240, 220, 40), seed)
+two = lambda pid, *foods: {"photo_id": pid, "meal": "lunch", "items": [{"food": f, "grams": 100} for f in foods]}
+p1 = up(t1, pic(11))["photo_id"]
+call("POST", "/api/photo/confirm", t1, code=404, json=two(p1, "idli", "nothing"))
+check(call("GET", "/api/dashboard", t1)["items"] == [], "all or nothing")
+for bad in ([], [{"food": "idli", "grams": 0}], [{"food": "idli", "grams": 1}]*13):
+    call("POST", "/api/photo/confirm", t1, code=422, json={"photo_id": p1, "items": bad})
+r = call("POST", "/api/photo/confirm", t2, json=two(p1, "poha")); check(r["learned"] is False, "cannot label another user's photo")
+r = call("POST", "/api/photo/confirm", t1, json=two(p1, "rajma curry", "cooked rice", "paneer"))
+check(r["learned"] and len(r["items"]) == 3 and any(w["level"] == "AVOID" for w in r["warnings"]), f"saved with warnings {r['warnings']}")
+check(call("POST", "/api/photo/confirm", t1, json=two(p1, "idli"))["learned"] is False, "a photo is learned once")
+got = up(t2, pic(12)); names = {c["food"] for c in got["candidates"]}
+check(names == {"rajma curry", "cooked rice", "paneer"}, f"learned the whole plate {names}")
+# two later users remove paneer from the same-looking photo: it stops being suggested
+for seed in (12, 13):
+    call("POST", "/api/photo/confirm", t2, json=two(up(t2, pic(seed))["photo_id"], "rajma curry", "cooked rice"))
+names = {c["food"] for c in up(t1, pic(14))["candidates"]}; check(names == {"rajma curry", "cooked rice"}, f"removal learned {names}")
+r = call("POST", "/api/photo/confirm", t1, json=two(None, "idli")); check(r["learned"] is False, "works without stored photo")
+call("POST", "/api/me/delete", t1, json={"password": PW}); call("POST", "/api/me/delete", t2, json={"password": PW})
+
 call("GET", "/api/admin/stats", code=403); call("GET", "/api/admin/stats", code=403, headers={"X-Admin-Token": "bad"})
 call("GET", "/api/admin/stats", headers=ADM)
 head = "name,kcal,protein,carb,fat,fiber,iron,calcium,serving_g,diet,meals,is_fruit\n"

@@ -89,6 +89,10 @@ The dish-to-group list in `diversity.py` is approximate; a dietitian should revi
 many library foods are not classified.
 https://www.fao.org/nutrition/assessment/tools/minimum-dietary-diversity-women/en
 
+### Screens
+Four tabs: Today (nutrition, eat next, variety), Log meal (photo, search, activity), Plan (food guide, diet plan) and
+Profile (person profile, account).
+
 ### "Eat next" suggestions
 `complete.py` picks app foods and portions that fill what is left of today's targets without passing the calorie
 target (small tolerance), respecting diet, allergies and condition lists. For kidney disease no foods are suggested. It is a simple automatic rule, not a
@@ -103,6 +107,10 @@ server and restart. `GEMINI_MODEL` selects the model (Google retires models, so 
 tick a box before photos are sent. On Google's unpaid service, submitted content may be used by Google and read by
 reviewers; for real users, enable billing (paid service) and state this in the privacy notice.
 Check current terms: https://ai.google.dev/gemini-api/terms
+
+**Correcting results.** After analysing a photo the user removes wrong foods, adds missing ones, edits grams and
+saves. With opt-in, that saved list is learned for the whole plate, and suggestions that users keep removing from
+near-identical photos are dropped (`PHOTO_SAME`, default 0.93). This does not retrain Google's AI.
 
 **Photo memory (learns from your data).** A new photo is compared with photos whose food is known: opted-in users'
 confirmed photos and your own examples. It judges colour, layout and texture only, so look-alike dishes can be
