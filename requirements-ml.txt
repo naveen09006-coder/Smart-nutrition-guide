@@ -1,0 +1,4 @@
+# Photo recognition and training (large download). On a CPU-only server install torch from
+# https://download.pytorch.org/whl/cpu to keep the image small (the Dockerfile does this).
+torch>=2.3
+transformers>=4.45

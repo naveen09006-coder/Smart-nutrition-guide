@@ -1,0 +1,6 @@
+.env
+data
+backups
+android
+.git
+__pycache__

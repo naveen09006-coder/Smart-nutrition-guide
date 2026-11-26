@@ -1,0 +1,9 @@
+.env
+data/
+backups/
+__pycache__/
+*.jks
+*.keystore
+android/.gradle/
+android/**/build/
+android/local.properties
