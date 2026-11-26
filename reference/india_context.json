@@ -1,0 +1,69 @@
+{
+ "first_year": "2010",
+ "last_year": "2024",
+ "supply": [
+  {
+   "nutrient": "Energy (kcal)",
+   "first": 2356.0,
+   "last": 2717.0
+  },
+  {
+   "nutrient": "Protein (g)",
+   "first": 60.3,
+   "last": 74.8
+  },
+  {
+   "nutrient": "Fat (g)",
+   "first": 48.8,
+   "last": 68.8
+  },
+  {
+   "nutrient": "Fibre (g)",
+   "first": 31.9,
+   "last": 34.7
+  },
+  {
+   "nutrient": "Calcium (mg)",
+   "first": 595.0,
+   "last": 848.0
+  },
+  {
+   "nutrient": "Iron (mg)",
+   "first": 14.1,
+   "last": 15.5
+  },
+  {
+   "nutrient": "Zinc (mg)",
+   "first": 9.37,
+   "last": 11.04
+  },
+  {
+   "nutrient": "Potassium (mg)",
+   "first": 2577.0,
+   "last": 3207.0
+  }
+ ],
+ "health": [
+  {
+   "label": "Anaemia among women aged 15-49",
+   "percent": 53.7,
+   "period": "2023"
+  },
+  {
+   "label": "Obesity among adults (18+)",
+   "percent": 8.0,
+   "period": "2024"
+  },
+  {
+   "label": "Undernourishment (all ages)",
+   "percent": 9.8,
+   "period": "2023-2025"
+  }
+ ],
+ "diet_cost": {
+  "rupees_per_day": 81.4,
+  "cost_year": "2025",
+  "unaffordable_percent": 35.5,
+  "unaffordable_year": "2025"
+ }
+}

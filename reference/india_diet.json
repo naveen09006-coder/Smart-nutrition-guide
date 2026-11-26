@@ -1,0 +1,1167 @@
+{
+ "survey": "India - 2012",
+ "note": "Socio Economic Survey, Sixty-Eighth Round, July 2011 - June 2012.",
+ "areas": {
+  "NATIONAL": {
+   "nutrients": {
+    "kcal": 2112.0,
+    "protein": 55.2,
+    "fat": 44.9,
+    "fiber": 41.1,
+    "calcium": 483.0,
+    "iron": 16.3
+   },
+   "foods": {
+    "Cereals and their products": 355.4,
+    "Roots, tubers, plantains and their products": 50.5,
+    "Pulses, seeds and nuts and their products": 36.9,
+    "Milk and milk products": 156.1,
+    "Eggs and their products": 4.9,
+    "Fish, shellfish and their products": 5.4,
+    "Meat and meat products": 7.7,
+    "Vegetables and their products": 137.8,
+    "Fruits and their products": 36.1,
+    "Fats and oils": 25.1,
+    "Sweets and sugars": 26.7,
+    "Spices and condiments": 24.3,
+    "Beverages": 28.9,
+    "Foods for particular nutritional uses": 0.1,
+    "Savoury snacks": 2.8
+   }
+  },
+  "URBAN": {
+   "nutrients": {
+    "kcal": 2111.0,
+    "protein": 55.2,
+    "fat": 41.3,
+    "fiber": 41.2,
+    "calcium": 457.0,
+    "iron": 16.2
+   },
+   "foods": {
+    "Cereals and their products": 373.8,
+    "Roots, tubers, plantains and their products": 53.3,
+    "Pulses, seeds and nuts and their products": 34.6,
+    "Milk and milk products": 145.3,
+    "Eggs and their products": 4.1,
+    "Fish, shellfish and their products": 5.4,
+    "Meat and meat products": 6.9,
+    "Vegetables and their products": 134.1,
+    "Fruits and their products": 30.4,
+    "Fats and oils": 23.1,
+    "Sweets and sugars": 25.9,
+    "Spices and condiments": 23.7,
+    "Beverages": 24.7,
+    "Foods for particular nutritional uses": 0.1,
+    "Savoury snacks": 2.4
+   }
+  },
+  "RURAL": {
+   "nutrients": {
+    "kcal": 2113.0,
+    "protein": 55.3,
+    "fat": 53.8,
+    "fiber": 41.0,
+    "calcium": 549.0,
+    "iron": 16.6
+   },
+   "foods": {
+    "Cereals and their products": 309.3,
+    "Roots, tubers, plantains and their products": 43.7,
+    "Pulses, seeds and nuts and their products": 42.5,
+    "Milk and milk products": 183.0,
+    "Eggs and their products": 6.8,
+    "Fish, shellfish and their products": 5.1,
+    "Meat and meat products": 9.7,
+    "Vegetables and their products": 147.1,
+    "Fruits and their products": 50.3,
+    "Fats and oils": 30.2,
+    "Sweets and sugars": 28.8,
+    "Spices and condiments": 25.6,
+    "Beverages": 39.5,
+    "Foods for particular nutritional uses": 0.2,
+    "Savoury snacks": 4.0
+   }
+  },
+  "HIGHEST INCOME QUINTILE": {
+   "nutrients": {
+    "kcal": 2562.0,
+    "protein": 67.7,
+    "fat": 70.3,
+    "fiber": 48.7,
+    "calcium": 764.0,
+    "iron": 20.2
+   },
+   "foods": {
+    "Cereals and their products": 336.4,
+    "Roots, tubers, plantains and their products": 45.3,
+    "Pulses, seeds and nuts and their products": 57.4,
+    "Milk and milk products": 278.6,
+    "Eggs and their products": 8.4,
+    "Fish, shellfish and their products": 8.6,
+    "Meat and meat products": 13.4,
+    "Vegetables and their products": 183.4,
+    "Fruits and their products": 75.0,
+    "Fats and oils": 36.6,
+    "Sweets and sugars": 37.9,
+    "Spices and condiments": 31.2,
+    "Beverages": 75.2,
+    "Foods for particular nutritional uses": 0.2,
+    "Savoury snacks": 5.8
+   }
+  },
+  "INCOME QUINTILE 2": {
+   "nutrients": {
+    "kcal": 1946.0,
+    "protein": 50.6,
+    "fat": 34.8,
+    "fiber": 38.5,
+    "calcium": 375.0,
+    "iron": 15.0
+   },
+   "foods": {
+    "Cereals and their products": 364.0,
+    "Roots, tubers, plantains and their products": 55.7,
+    "Pulses, seeds and nuts and their products": 28.0,
+    "Milk and milk products": 105.7,
+    "Eggs and their products": 3.4,
+    "Fish, shellfish and their products": 4.3,
+    "Meat and meat products": 5.3,
+    "Vegetables and their products": 120.9,
+    "Fruits and their products": 21.3,
+    "Fats and oils": 20.6,
+    "Sweets and sugars": 21.7,
+    "Spices and condiments": 21.0,
+    "Beverages": 13.3,
+    "Foods for particular nutritional uses": 0.1,
+    "Savoury snacks": 1.7
+   }
+  },
+  "INCOME QUINTILE 3": {
+   "nutrients": {
+    "kcal": 2079.0,
+    "protein": 54.4,
+    "fat": 42.7,
+    "fiber": 40.6,
+    "calcium": 452.0,
+    "iron": 16.1
+   },
+   "foods": {
+    "Cereals and their products": 363.4,
+    "Roots, tubers, plantains and their products": 49.1,
+    "Pulses, seeds and nuts and their products": 35.0,
+    "Milk and milk products": 145.0,
+    "Eggs and their products": 4.6,
+    "Fish, shellfish and their products": 5.2,
+    "Meat and meat products": 7.5,
+    "Vegetables and their products": 134.2,
+    "Fruits and their products": 29.1,
+    "Fats and oils": 24.4,
+    "Sweets and sugars": 26.5,
+    "Spices and condiments": 24.4,
+    "Beverages": 17.8,
+    "Foods for particular nutritional uses": 0.1,
+    "Savoury snacks": 2.4
+   }
+  },
+  "INCOME QUINTILE 4": {
+   "nutrients": {
+    "kcal": 2231.0,
+    "protein": 58.7,
+    "fat": 51.5,
+    "fiber": 43.3,
+    "calcium": 543.0,
+    "iron": 17.3
+   },
+   "foods": {
+    "Cereals and their products": 358.5,
+    "Roots, tubers, plantains and their products": 46.3,
+    "Pulses, seeds and nuts and their products": 42.5,
+    "Milk and milk products": 192.6,
+    "Eggs and their products": 6.0,
+    "Fish, shellfish and their products": 5.9,
+    "Meat and meat products": 9.7,
+    "Vegetables and their products": 150.4,
+    "Fruits and their products": 43.6,
+    "Fats and oils": 28.7,
+    "Sweets and sugars": 31.5,
+    "Spices and condiments": 27.4,
+    "Beverages": 30.4,
+    "Foods for particular nutritional uses": 0.1,
+    "Savoury snacks": 3.4
+   }
+  },
+  "LOWEST INCOME QUINTILE": {
+   "nutrients": {
+    "kcal": 1739.0,
+    "protein": 44.8,
+    "fat": 25.1,
+    "fiber": 34.5,
+    "calcium": 281.0,
+    "iron": 13.2
+   },
+   "foods": {
+    "Cereals and their products": 354.7,
+    "Roots, tubers, plantains and their products": 56.2,
+    "Pulses, seeds and nuts and their products": 21.3,
+    "Milk and milk products": 58.4,
+    "Eggs and their products": 2.0,
+    "Fish, shellfish and their products": 2.9,
+    "Meat and meat products": 2.5,
+    "Vegetables and their products": 99.9,
+    "Fruits and their products": 11.4,
+    "Fats and oils": 15.3,
+    "Sweets and sugars": 16.1,
+    "Spices and condiments": 17.4,
+    "Beverages": 7.9,
+    "Foods for particular nutritional uses": 0.0,
+    "Savoury snacks": 1.0
+   }
+  },
+  "ANDAMAN & NICOBAR ISLANDS": {
+   "nutrients": {
+    "kcal": 2251.0,
+    "protein": 60.5,
+    "fat": 54.4,
+    "fiber": 36.0,
+    "calcium": 473.0,
+    "iron": 14.5
+   },
+   "foods": {
+    "Cereals and their products": 332.9,
+    "Roots, tubers, plantains and their products": 24.3,
+    "Pulses, seeds and nuts and their products": 46.0,
+    "Milk and milk products": 55.6,
+    "Eggs and their products": 13.7,
+    "Fish, shellfish and their products": 29.8,
+    "Meat and meat products": 18.8,
+    "Vegetables and their products": 169.2,
+    "Fruits and their products": 51.2,
+    "Fats and oils": 33.3,
+    "Sweets and sugars": 27.5,
+    "Spices and condiments": 27.2,
+    "Beverages": 28.8,
+    "Foods for particular nutritional uses": 0.2,
+    "Savoury snacks": 2.7
+   }
+  },
+  "ANDHRA PRADESH": {
+   "nutrients": {
+    "kcal": 2263.0,
+    "protein": 55.8,
+    "fat": 49.0,
+    "fiber": 32.7,
+    "calcium": 455.0,
+    "iron": 12.4
+   },
+   "foods": {
+    "Cereals and their products": 376.3,
+    "Roots, tubers, plantains and their products": 13.9,
+    "Pulses, seeds and nuts and their products": 45.4,
+    "Milk and milk products": 131.6,
+    "Eggs and their products": 10.4,
+    "Fish, shellfish and their products": 2.8,
+    "Meat and meat products": 16.1,
+    "Vegetables and their products": 151.5,
+    "Fruits and their products": 46.1,
+    "Fats and oils": 27.5,
+    "Sweets and sugars": 19.5,
+    "Spices and condiments": 34.0,
+    "Beverages": 152.6,
+    "Foods for particular nutritional uses": 0.1,
+    "Savoury snacks": 2.1
+   }
+  },
+  "ARUNACHAL PRADESH": {
+   "nutrients": {
+    "kcal": 2136.0,
+    "protein": 54.8,
+    "fat": 28.4,
+    "fiber": 30.4,
+    "calcium": 425.0,
+    "iron": 12.6
+   },
+   "foods": {
+    "Cereals and their products": 416.8,
+    "Roots, tubers, plantains and their products": 38.9,
+    "Pulses, seeds and nuts and their products": 18.3,
+    "Milk and milk products": 38.2,
+    "Eggs and their products": 9.4,
+    "Fish, shellfish and their products": 12.1,
+    "Meat and meat products": 20.1,
+    "Vegetables and their products": 171.0,
+    "Fruits and their products": 48.3,
+    "Fats and oils": 15.9,
+    "Sweets and sugars": 15.5,
+    "Spices and condiments": 27.0,
+    "Beverages": 49.6,
+    "Foods for particular nutritional uses": 0.2,
+    "Savoury snacks": 2.0
+   }
+  },
+  "ASSAM": {
+   "nutrients": {
+    "kcal": 2116.0,
+    "protein": 52.7,
+    "fat": 29.1,
+    "fiber": 28.3,
+    "calcium": 318.0,
+    "iron": 11.3
+   },
+   "foods": {
+    "Cereals and their products": 416.5,
+    "Roots, tubers, plantains and their products": 48.2,
+    "Pulses, seeds and nuts and their products": 23.7,
+    "Milk and milk products": 49.6,
+    "Eggs and their products": 9.0,
+    "Fish, shellfish and their products": 13.8,
+    "Meat and meat products": 11.0,
+    "Vegetables and their products": 147.0,
+    "Fruits and their products": 32.0,
+    "Fats and oils": 18.2,
+    "Sweets and sugars": 17.1,
+    "Spices and condiments": 21.1,
+    "Beverages": 20.3,
+    "Foods for particular nutritional uses": 0.3,
+    "Savoury snacks": 1.7
+   }
+  },
+  "BIHAR": {
+   "nutrients": {
+    "kcal": 2090.0,
+    "protein": 56.8,
+    "fat": 33.5,
+    "fiber": 44.2,
+    "calcium": 436.0,
+    "iron": 17.2
+   },
+   "foods": {
+    "Cereals and their products": 401.4,
+    "Roots, tubers, plantains and their products": 91.6,
+    "Pulses, seeds and nuts and their products": 25.9,
+    "Milk and milk products": 132.5,
+    "Eggs and their products": 2.2,
+    "Fish, shellfish and their products": 4.8,
+    "Meat and meat products": 6.2,
+    "Vegetables and their products": 147.4,
+    "Fruits and their products": 27.0,
+    "Fats and oils": 20.1,
+    "Sweets and sugars": 16.3,
+    "Spices and condiments": 20.1,
+    "Beverages": 20.0,
+    "Foods for particular nutritional uses": 0.1,
+    "Savoury snacks": 1.6
+   }
+  },
+  "CHANDIGARH": {
+   "nutrients": {
+    "kcal": 2053.0,
+    "protein": 56.9,
+    "fat": 54.1,
+    "fiber": 46.5,
+    "calcium": 675.0,
+    "iron": 18.7
+   },
+   "foods": {
+    "Cereals and their products": 264.6,
+    "Roots, tubers, plantains and their products": 51.9,
+    "Pulses, seeds and nuts and their products": 42.6,
+    "Milk and milk products": 290.2,
+    "Eggs and their products": 5.8,
+    "Fish, shellfish and their products": 0.1,
+    "Meat and meat products": 4.4,
+    "Vegetables and their products": 167.7,
+    "Fruits and their products": 57.9,
+    "Fats and oils": 31.5,
+    "Sweets and sugars": 32.9,
+    "Spices and condiments": 28.5,
+    "Beverages": 36.8,
+    "Foods for particular nutritional uses": 0.3,
+    "Savoury snacks": 5.1
+   }
+  },
+  "CHHATTISGARH": {
+   "nutrients": {
+    "kcal": 2115.0,
+    "protein": 50.2,
+    "fat": 33.4,
+    "fiber": 32.3,
+    "calcium": 321.0,
+    "iron": 12.1
+   },
+   "foods": {
+    "Cereals and their products": 403.0,
+    "Roots, tubers, plantains and their products": 38.5,
+    "Pulses, seeds and nuts and their products": 35.3,
+    "Milk and milk products": 35.4,
+    "Eggs and their products": 1.8,
+    "Fish, shellfish and their products": 3.0,
+    "Meat and meat products": 6.0,
+    "Vegetables and their products": 184.9,
+    "Fruits and their products": 17.0,
+    "Fats and oils": 21.4,
+    "Sweets and sugars": 22.9,
+    "Spices and condiments": 23.3,
+    "Beverages": 10.7,
+    "Foods for particular nutritional uses": 0.0,
+    "Savoury snacks": 1.8
+   }
+  },
+  "DADRA & NAGAR HAVELI": {
+   "nutrients": {
+    "kcal": 1850.0,
+    "protein": 44.5,
+    "fat": 47.2,
+    "fiber": 31.1,
+    "calcium": 350.0,
+    "iron": 12.3
+   },
+   "foods": {
+    "Cereals and their products": 274.1,
+    "Roots, tubers, plantains and their products": 26.0,
+    "Pulses, seeds and nuts and their products": 41.2,
+    "Milk and milk products": 97.8,
+    "Eggs and their products": 2.5,
+    "Fish, shellfish and their products": 2.4,
+    "Meat and meat products": 4.9,
+    "Vegetables and their products": 110.2,
+    "Fruits and their products": 31.7,
+    "Fats and oils": 34.3,
+    "Sweets and sugars": 17.9,
+    "Spices and condiments": 21.3,
+    "Beverages": 36.9,
+    "Foods for particular nutritional uses": 0.2,
+    "Savoury snacks": 1.7
+   }
+  },
+  "DAMAN & DIU": {
+   "nutrients": {
+    "kcal": 1932.0,
+    "protein": 48.8,
+    "fat": 58.5,
+    "fiber": 32.6,
+    "calcium": 433.0,
+    "iron": 14.0
+   },
+   "foods": {
+    "Cereals and their products": 241.5,
+    "Roots, tubers, plantains and their products": 29.0,
+    "Pulses, seeds and nuts and their products": 39.3,
+    "Milk and milk products": 136.5,
+    "Eggs and their products": 11.3,
+    "Fish, shellfish and their products": 15.8,
+    "Meat and meat products": 8.5,
+    "Vegetables and their products": 134.5,
+    "Fruits and their products": 32.3,
+    "Fats and oils": 40.3,
+    "Sweets and sugars": 24.1,
+    "Spices and condiments": 27.3,
+    "Beverages": 66.2,
+    "Foods for particular nutritional uses": 0.2,
+    "Savoury snacks": 3.7
+   }
+  },
+  "DELHI": {
+   "nutrients": {
+    "kcal": 2046.0,
+    "protein": 56.0,
+    "fat": 56.9,
+    "fiber": 43.4,
+    "calcium": 691.0,
+    "iron": 17.7
+   },
+   "foods": {
+    "Cereals and their products": 265.2,
+    "Roots, tubers, plantains and their products": 49.8,
+    "Pulses, seeds and nuts and their products": 33.9,
+    "Milk and milk products": 282.0,
+    "Eggs and their products": 6.0,
+    "Fish, shellfish and their products": 0.7,
+    "Meat and meat products": 6.1,
+    "Vegetables and their products": 160.9,
+    "Fruits and their products": 50.8,
+    "Fats and oils": 33.6,
+    "Sweets and sugars": 32.9,
+    "Spices and condiments": 21.4,
+    "Beverages": 35.2,
+    "Foods for particular nutritional uses": 0.4,
+    "Savoury snacks": 5.0
+   }
+  },
+  "GOA": {
+   "nutrients": {
+    "kcal": 2187.0,
+    "protein": 56.6,
+    "fat": 70.9,
+    "fiber": 36.7,
+    "calcium": 492.0,
+    "iron": 13.0
+   },
+   "foods": {
+    "Cereals and their products": 289.4,
+    "Roots, tubers, plantains and their products": 16.5,
+    "Pulses, seeds and nuts and their products": 95.6,
+    "Milk and milk products": 166.2,
+    "Eggs and their products": 11.9,
+    "Fish, shellfish and their products": 33.0,
+    "Meat and meat products": 13.6,
+    "Vegetables and their products": 116.4,
+    "Fruits and their products": 56.5,
+    "Fats and oils": 25.7,
+    "Sweets and sugars": 30.4,
+    "Spices and condiments": 26.3,
+    "Beverages": 13.0,
+    "Foods for particular nutritional uses": 0.6,
+    "Savoury snacks": 1.4
+   }
+  },
+  "GUJARAT": {
+   "nutrients": {
+    "kcal": 1970.0,
+    "protein": 48.8,
+    "fat": 58.9,
+    "fiber": 40.3,
+    "calcium": 508.0,
+    "iron": 17.1
+   },
+   "foods": {
+    "Cereals and their products": 279.7,
+    "Roots, tubers, plantains and their products": 38.3,
+    "Pulses, seeds and nuts and their products": 33.8,
+    "Milk and milk products": 199.7,
+    "Eggs and their products": 1.6,
+    "Fish, shellfish and their products": 1.1,
+    "Meat and meat products": 3.6,
+    "Vegetables and their products": 141.1,
+    "Fruits and their products": 36.8,
+    "Fats and oils": 39.5,
+    "Sweets and sugars": 34.6,
+    "Spices and condiments": 24.4,
+    "Beverages": 17.7,
+    "Foods for particular nutritional uses": 0.1,
+    "Savoury snacks": 3.8
+   }
+  },
+  "HARYANA": {
+   "nutrients": {
+    "kcal": 2194.0,
+    "protein": 63.2,
+    "fat": 51.8,
+    "fiber": 50.6,
+    "calcium": 869.0,
+    "iron": 20.2
+   },
+   "foods": {
+    "Cereals and their products": 305.0,
+    "Roots, tubers, plantains and their products": 51.3,
+    "Pulses, seeds and nuts and their products": 29.6,
+    "Milk and milk products": 456.4,
+    "Eggs and their products": 2.3,
+    "Fish, shellfish and their products": 0.1,
+    "Meat and meat products": 2.4,
+    "Vegetables and their products": 187.8,
+    "Fruits and their products": 62.3,
+    "Fats and oils": 25.8,
+    "Sweets and sugars": 54.1,
+    "Spices and condiments": 22.8,
+    "Beverages": 22.4,
+    "Foods for particular nutritional uses": 0.1,
+    "Savoury snacks": 3.8
+   }
+  },
+  "HIMACHAL PRADESH": {
+   "nutrients": {
+    "kcal": 2438.0,
+    "protein": 67.1,
+    "fat": 52.2,
+    "fiber": 51.3,
+    "calcium": 698.0,
+    "iron": 20.0
+   },
+   "foods": {
+    "Cereals and their products": 389.8,
+    "Roots, tubers, plantains and their products": 40.4,
+    "Pulses, seeds and nuts and their products": 45.5,
+    "Milk and milk products": 310.9,
+    "Eggs and their products": 2.8,
+    "Fish, shellfish and their products": 0.2,
+    "Meat and meat products": 6.4,
+    "Vegetables and their products": 139.3,
+    "Fruits and their products": 39.1,
+    "Fats and oils": 29.6,
+    "Sweets and sugars": 39.8,
+    "Spices and condiments": 18.4,
+    "Beverages": 19.7,
+    "Foods for particular nutritional uses": 0.1,
+    "Savoury snacks": 1.8
+   }
+  },
+  "JAMMU & KASHMIR": {
+   "nutrients": {
+    "kcal": 2331.0,
+    "protein": 62.3,
+    "fat": 50.7,
+    "fiber": 38.8,
+    "calcium": 673.0,
+    "iron": 15.7
+   },
+   "foods": {
+    "Cereals and their products": 415.7,
+    "Roots, tubers, plantains and their products": 31.9,
+    "Pulses, seeds and nuts and their products": 22.4,
+    "Milk and milk products": 277.2,
+    "Eggs and their products": 6.6,
+    "Fish, shellfish and their products": 0.3,
+    "Meat and meat products": 18.1,
+    "Vegetables and their products": 169.2,
+    "Fruits and their products": 39.5,
+    "Fats and oils": 31.1,
+    "Sweets and sugars": 23.9,
+    "Spices and condiments": 20.9,
+    "Beverages": 10.9,
+    "Foods for particular nutritional uses": 0.1,
+    "Savoury snacks": 1.3
+   }
+  },
+  "JHARKHAND": {
+   "nutrients": {
+    "kcal": 2028.0,
+    "protein": 51.4,
+    "fat": 29.6,
+    "fiber": 35.7,
+    "calcium": 356.0,
+    "iron": 13.8
+   },
+   "foods": {
+    "Cereals and their products": 388.4,
+    "Roots, tubers, plantains and their products": 84.0,
+    "Pulses, seeds and nuts and their products": 22.1,
+    "Milk and milk products": 80.1,
+    "Eggs and their products": 3.0,
+    "Fish, shellfish and their products": 2.9,
+    "Meat and meat products": 7.9,
+    "Vegetables and their products": 146.5,
+    "Fruits and their products": 15.9,
+    "Fats and oils": 17.9,
+    "Sweets and sugars": 15.3,
+    "Spices and condiments": 18.6,
+    "Beverages": 19.2,
+    "Foods for particular nutritional uses": 0.1,
+    "Savoury snacks": 2.0
+   }
+  },
+  "KARNATAKA": {
+   "nutrients": {
+    "kcal": 2135.0,
+    "protein": 52.5,
+    "fat": 55.6,
+    "fiber": 40.3,
+    "calcium": 593.0,
+    "iron": 17.9
+   },
+   "foods": {
+    "Cereals and their products": 313.9,
+    "Roots, tubers, plantains and their products": 10.8,
+    "Pulses, seeds and nuts and their products": 63.7,
+    "Milk and milk products": 131.5,
+    "Eggs and their products": 5.8,
+    "Fish, shellfish and their products": 3.0,
+    "Meat and meat products": 13.1,
+    "Vegetables and their products": 125.3,
+    "Fruits and their products": 43.5,
+    "Fats and oils": 25.4,
+    "Sweets and sugars": 27.2,
+    "Spices and condiments": 28.3,
+    "Beverages": 25.0,
+    "Foods for particular nutritional uses": 0.1,
+    "Savoury snacks": 2.6
+   }
+  },
+  "KERALA": {
+   "nutrients": {
+    "kcal": 2187.0,
+    "protein": 57.8,
+    "fat": 65.7,
+    "fiber": 37.6,
+    "calcium": 439.0,
+    "iron": 12.9
+   },
+   "foods": {
+    "Cereals and their products": 281.2,
+    "Roots, tubers, plantains and their products": 11.0,
+    "Pulses, seeds and nuts and their products": 90.5,
+    "Milk and milk products": 108.7,
+    "Eggs and their products": 9.5,
+    "Fish, shellfish and their products": 45.4,
+    "Meat and meat products": 13.7,
+    "Vegetables and their products": 115.0,
+    "Fruits and their products": 58.7,
+    "Fats and oils": 19.1,
+    "Sweets and sugars": 28.2,
+    "Spices and condiments": 29.9,
+    "Beverages": 24.9,
+    "Foods for particular nutritional uses": 0.2,
+    "Savoury snacks": 5.6
+   }
+  },
+  "LAKSHADWEEP": {
+   "nutrients": {
+    "kcal": 2861.0,
+    "protein": 71.1,
+    "fat": 105.7,
+    "fiber": 46.7,
+    "calcium": 373.0,
+    "iron": 14.8
+   },
+   "foods": {
+    "Cereals and their products": 313.0,
+    "Roots, tubers, plantains and their products": 16.1,
+    "Pulses, seeds and nuts and their products": 162.1,
+    "Milk and milk products": 13.3,
+    "Eggs and their products": 12.3,
+    "Fish, shellfish and their products": 61.4,
+    "Meat and meat products": 38.5,
+    "Vegetables and their products": 94.1,
+    "Fruits and their products": 64.8,
+    "Fats and oils": 27.4,
+    "Sweets and sugars": 52.5,
+    "Spices and condiments": 35.1,
+    "Beverages": 18.4,
+    "Foods for particular nutritional uses": 0.1,
+    "Savoury snacks": 6.0
+   }
+  },
+  "MADHYA PRADESH": {
+   "nutrients": {
+    "kcal": 2085.0,
+    "protein": 57.3,
+    "fat": 42.0,
+    "fiber": 52.1,
+    "calcium": 459.0,
+    "iron": 20.0
+   },
+   "foods": {
+    "Cereals and their products": 372.2,
+    "Roots, tubers, plantains and their products": 38.3,
+    "Pulses, seeds and nuts and their products": 34.9,
+    "Milk and milk products": 144.0,
+    "Eggs and their products": 2.1,
+    "Fish, shellfish and their products": 1.0,
+    "Meat and meat products": 3.1,
+    "Vegetables and their products": 115.6,
+    "Fruits and their products": 29.2,
+    "Fats and oils": 24.4,
+    "Sweets and sugars": 30.3,
+    "Spices and condiments": 24.7,
+    "Beverages": 12.0,
+    "Foods for particular nutritional uses": 0.1,
+    "Savoury snacks": 2.3
+   }
+  },
+  "MAHARASHTRA": {
+   "nutrients": {
+    "kcal": 2137.0,
+    "protein": 55.1,
+    "fat": 59.2,
+    "fiber": 42.7,
+    "calcium": 488.0,
+    "iron": 18.0
+   },
+   "foods": {
+    "Cereals and their products": 306.7,
+    "Roots, tubers, plantains and their products": 23.1,
+    "Pulses, seeds and nuts and their products": 51.0,
+    "Milk and milk products": 135.6,
+    "Eggs and their products": 5.3,
+    "Fish, shellfish and their products": 2.6,
+    "Meat and meat products": 9.2,
+    "Vegetables and their products": 130.3,
+    "Fruits and their products": 47.4,
+    "Fats and oils": 34.5,
+    "Sweets and sugars": 34.8,
+    "Spices and condiments": 26.7,
+    "Beverages": 18.0,
+    "Foods for particular nutritional uses": 0.1,
+    "Savoury snacks": 2.6
+   }
+  },
+  "MANIPUR": {
+   "nutrients": {
+    "kcal": 2049.0,
+    "protein": 49.6,
+    "fat": 19.9,
+    "fiber": 25.5,
+    "calcium": 272.0,
+    "iron": 9.5
+   },
+   "foods": {
+    "Cereals and their products": 463.1,
+    "Roots, tubers, plantains and their products": 29.0,
+    "Pulses, seeds and nuts and their products": 12.5,
+    "Milk and milk products": 11.6,
+    "Eggs and their products": 3.4,
+    "Fish, shellfish and their products": 10.0,
+    "Meat and meat products": 8.1,
+    "Vegetables and their products": 114.5,
+    "Fruits and their products": 22.3,
+    "Fats and oils": 12.1,
+    "Sweets and sugars": 8.2,
+    "Spices and condiments": 21.2,
+    "Beverages": 18.6,
+    "Foods for particular nutritional uses": 0.1,
+    "Savoury snacks": 1.1
+   }
+  },
+  "MEGHALAYA": {
+   "nutrients": {
+    "kcal": 1753.0,
+    "protein": 44.7,
+    "fat": 24.4,
+    "fiber": 22.5,
+    "calcium": 286.0,
+    "iron": 9.2
+   },
+   "foods": {
+    "Cereals and their products": 340.7,
+    "Roots, tubers, plantains and their products": 39.2,
+    "Pulses, seeds and nuts and their products": 12.8,
+    "Milk and milk products": 38.1,
+    "Eggs and their products": 4.9,
+    "Fish, shellfish and their products": 8.7,
+    "Meat and meat products": 21.8,
+    "Vegetables and their products": 137.5,
+    "Fruits and their products": 23.6,
+    "Fats and oils": 14.6,
+    "Sweets and sugars": 19.5,
+    "Spices and condiments": 18.5,
+    "Beverages": 18.4,
+    "Foods for particular nutritional uses": 0.3,
+    "Savoury snacks": 1.3
+   }
+  },
+  "MIZORAM": {
+   "nutrients": {
+    "kcal": 2231.0,
+    "protein": 55.5,
+    "fat": 37.2,
+    "fiber": 28.5,
+    "calcium": 425.0,
+    "iron": 12.4
+   },
+   "foods": {
+    "Cereals and their products": 418.9,
+    "Roots, tubers, plantains and their products": 39.6,
+    "Pulses, seeds and nuts and their products": 17.7,
+    "Milk and milk products": 44.9,
+    "Eggs and their products": 10.8,
+    "Fish, shellfish and their products": 3.9,
+    "Meat and meat products": 26.1,
+    "Vegetables and their products": 173.3,
+    "Fruits and their products": 27.8,
+    "Fats and oils": 24.4,
+    "Sweets and sugars": 25.0,
+    "Spices and condiments": 22.6,
+    "Beverages": 11.0,
+    "Foods for particular nutritional uses": 0.1,
+    "Savoury snacks": 0.2
+   }
+  },
+  "NAGALAND": {
+   "nutrients": {
+    "kcal": 2056.0,
+    "protein": 57.5,
+    "fat": 22.3,
+    "fiber": 26.8,
+    "calcium": 402.0,
+    "iron": 10.9
+   },
+   "foods": {
+    "Cereals and their products": 438.7,
+    "Roots, tubers, plantains and their products": 40.5,
+    "Pulses, seeds and nuts and their products": 13.7,
+    "Milk and milk products": 15.8,
+    "Eggs and their products": 7.0,
+    "Fish, shellfish and their products": 7.3,
+    "Meat and meat products": 44.7,
+    "Vegetables and their products": 169.3,
+    "Fruits and their products": 27.3,
+    "Fats and oils": 9.3,
+    "Sweets and sugars": 10.0,
+    "Spices and condiments": 23.5,
+    "Beverages": 11.8,
+    "Foods for particular nutritional uses": 0.3,
+    "Savoury snacks": 0.6
+   }
+  },
+  "ODISHA": {
+   "nutrients": {
+    "kcal": 2147.0,
+    "protein": 51.9,
+    "fat": 27.4,
+    "fiber": 31.0,
+    "calcium": 320.0,
+    "iron": 11.6
+   },
+   "foods": {
+    "Cereals and their products": 437.1,
+    "Roots, tubers, plantains and their products": 60.5,
+    "Pulses, seeds and nuts and their products": 27.7,
+    "Milk and milk products": 47.6,
+    "Eggs and their products": 3.0,
+    "Fish, shellfish and their products": 9.1,
+    "Meat and meat products": 3.3,
+    "Vegetables and their products": 162.4,
+    "Fruits and their products": 22.7,
+    "Fats and oils": 15.3,
+    "Sweets and sugars": 14.4,
+    "Spices and condiments": 19.6,
+    "Beverages": 11.6,
+    "Foods for particular nutritional uses": 0.2,
+    "Savoury snacks": 3.2
+   }
+  },
+  "PUDUCHERRY": {
+   "nutrients": {
+    "kcal": 2244.0,
+    "protein": 58.1,
+    "fat": 59.3,
+    "fiber": 35.2,
+    "calcium": 543.0,
+    "iron": 13.2
+   },
+   "foods": {
+    "Cereals and their products": 304.7,
+    "Roots, tubers, plantains and their products": 13.6,
+    "Pulses, seeds and nuts and their products": 59.8,
+    "Milk and milk products": 190.2,
+    "Eggs and their products": 14.2,
+    "Fish, shellfish and their products": 12.9,
+    "Meat and meat products": 13.6,
+    "Vegetables and their products": 147.5,
+    "Fruits and their products": 49.9,
+    "Fats and oils": 29.0,
+    "Sweets and sugars": 21.8,
+    "Spices and condiments": 31.7,
+    "Beverages": 34.1,
+    "Foods for particular nutritional uses": 0.1,
+    "Savoury snacks": 4.0
+   }
+  },
+  "PUNJAB": {
+   "nutrients": {
+    "kcal": 2184.0,
+    "protein": 60.0,
+    "fat": 53.6,
+    "fiber": 49.2,
+    "calcium": 762.0,
+    "iron": 19.6
+   },
+   "foods": {
+    "Cereals and their products": 299.4,
+    "Roots, tubers, plantains and their products": 52.7,
+    "Pulses, seeds and nuts and their products": 33.1,
+    "Milk and milk products": 387.4,
+    "Eggs and their products": 1.9,
+    "Fish, shellfish and their products": 0.0,
+    "Meat and meat products": 1.9,
+    "Vegetables and their products": 176.8,
+    "Fruits and their products": 40.4,
+    "Fats and oils": 30.6,
+    "Sweets and sugars": 56.7,
+    "Spices and condiments": 21.6,
+    "Beverages": 25.4,
+    "Foods for particular nutritional uses": 0.1,
+    "Savoury snacks": 4.0
+   }
+  },
+  "RAJASTHAN": {
+   "nutrients": {
+    "kcal": 2220.0,
+    "protein": 62.2,
+    "fat": 50.4,
+    "fiber": 55.0,
+    "calcium": 658.0,
+    "iron": 23.1
+   },
+   "foods": {
+    "Cereals and their products": 381.0,
+    "Roots, tubers, plantains and their products": 30.6,
+    "Pulses, seeds and nuts and their products": 22.2,
+    "Milk and milk products": 306.0,
+    "Eggs and their products": 1.1,
+    "Fish, shellfish and their products": 0.2,
+    "Meat and meat products": 2.2,
+    "Vegetables and their products": 120.4,
+    "Fruits and their products": 36.0,
+    "Fats and oils": 27.2,
+    "Sweets and sugars": 37.8,
+    "Spices and condiments": 28.8,
+    "Beverages": 14.0,
+    "Foods for particular nutritional uses": 0.0,
+    "Savoury snacks": 3.7
+   }
+  },
+  "SIKKIM": {
+   "nutrients": {
+    "kcal": 1947.0,
+    "protein": 50.2,
+    "fat": 37.0,
+    "fiber": 26.1,
+    "calcium": 567.0,
+    "iron": 11.5
+   },
+   "foods": {
+    "Cereals and their products": 343.4,
+    "Roots, tubers, plantains and their products": 45.1,
+    "Pulses, seeds and nuts and their products": 16.1,
+    "Milk and milk products": 209.0,
+    "Eggs and their products": 3.6,
+    "Fish, shellfish and their products": 0.4,
+    "Meat and meat products": 15.5,
+    "Vegetables and their products": 155.3,
+    "Fruits and their products": 16.4,
+    "Fats and oils": 22.0,
+    "Sweets and sugars": 14.9,
+    "Spices and condiments": 18.4,
+    "Beverages": 17.8,
+    "Foods for particular nutritional uses": 0.2,
+    "Savoury snacks": 1.1
+   }
+  },
+  "TAMIL NADU": {
+   "nutrients": {
+    "kcal": 2049.0,
+    "protein": 51.1,
+    "fat": 49.7,
+    "fiber": 32.7,
+    "calcium": 469.0,
+    "iron": 11.8
+   },
+   "foods": {
+    "Cereals and their products": 301.6,
+    "Roots, tubers, plantains and their products": 12.6,
+    "Pulses, seeds and nuts and their products": 61.5,
+    "Milk and milk products": 143.7,
+    "Eggs and their products": 9.2,
+    "Fish, shellfish and their products": 5.6,
+    "Meat and meat products": 12.0,
+    "Vegetables and their products": 134.0,
+    "Fruits and their products": 38.6,
+    "Fats and oils": 22.0,
+    "Sweets and sugars": 22.4,
+    "Spices and condiments": 29.1,
+    "Beverages": 45.8,
+    "Foods for particular nutritional uses": 0.2,
+    "Savoury snacks": 5.2
+   }
+  },
+  "TRIPURA": {
+   "nutrients": {
+    "kcal": 2252.0,
+    "protein": 57.0,
+    "fat": 27.7,
+    "fiber": 31.4,
+    "calcium": 391.0,
+    "iron": 12.1
+   },
+   "foods": {
+    "Cereals and their products": 449.1,
+    "Roots, tubers, plantains and their products": 45.5,
+    "Pulses, seeds and nuts and their products": 15.1,
+    "Milk and milk products": 33.5,
+    "Eggs and their products": 6.4,
+    "Fish, shellfish and their products": 23.1,
+    "Meat and meat products": 9.5,
+    "Vegetables and their products": 227.2,
+    "Fruits and their products": 48.5,
+    "Fats and oils": 17.2,
+    "Sweets and sugars": 17.0,
+    "Spices and condiments": 28.7,
+    "Beverages": 12.9,
+    "Foods for particular nutritional uses": 0.2,
+    "Savoury snacks": 0.6
+   }
+  },
+  "UTTAR PRADESH": {
+   "nutrients": {
+    "kcal": 2029.0,
+    "protein": 55.7,
+    "fat": 37.2,
+    "fiber": 46.3,
+    "calcium": 470.0,
+    "iron": 17.8
+   },
+   "foods": {
+    "Cereals and their products": 369.5,
+    "Roots, tubers, plantains and their products": 82.9,
+    "Pulses, seeds and nuts and their products": 27.9,
+    "Milk and milk products": 172.6,
+    "Eggs and their products": 2.3,
+    "Fish, shellfish and their products": 1.3,
+    "Meat and meat products": 4.3,
+    "Vegetables and their products": 116.6,
+    "Fruits and their products": 32.0,
+    "Fats and oils": 22.1,
+    "Sweets and sugars": 26.7,
+    "Spices and condiments": 19.3,
+    "Beverages": 11.7,
+    "Foods for particular nutritional uses": 0.0,
+    "Savoury snacks": 2.4
+   }
+  },
+  "UTTARAKHAND": {
+   "nutrients": {
+    "kcal": 2317.0,
+    "protein": 63.1,
+    "fat": 47.2,
+    "fiber": 49.8,
+    "calcium": 645.0,
+    "iron": 19.7
+   },
+   "foods": {
+    "Cereals and their products": 394.3,
+    "Roots, tubers, plantains and their products": 52.1,
+    "Pulses, seeds and nuts and their products": 35.3,
+    "Milk and milk products": 251.3,
+    "Eggs and their products": 4.2,
+    "Fish, shellfish and their products": 1.2,
+    "Meat and meat products": 5.1,
+    "Vegetables and their products": 154.2,
+    "Fruits and their products": 38.4,
+    "Fats and oils": 28.3,
+    "Sweets and sugars": 37.5,
+    "Spices and condiments": 19.4,
+    "Beverages": 13.2,
+    "Foods for particular nutritional uses": 0.1,
+    "Savoury snacks": 1.9
+   }
+  },
+  "WEST BENGAL": {
+   "nutrients": {
+    "kcal": 2083.0,
+    "protein": 52.6,
+    "fat": 37.3,
+    "fiber": 31.1,
+    "calcium": 360.0,
+    "iron": 13.5
+   },
+   "foods": {
+    "Cereals and their products": 375.9,
+    "Roots, tubers, plantains and their products": 101.9,
+    "Pulses, seeds and nuts and their products": 19.2,
+    "Milk and milk products": 57.1,
+    "Eggs and their products": 10.7,
+    "Fish, shellfish and their products": 17.7,
+    "Meat and meat products": 9.8,
+    "Vegetables and their products": 146.7,
+    "Fruits and their products": 27.7,
+    "Fats and oils": 23.9,
+    "Sweets and sugars": 17.0,
+    "Spices and condiments": 23.3,
+    "Beverages": 19.1,
+    "Foods for particular nutritional uses": 0.3,
+    "Savoury snacks": 3.1
+   }
+  }
+ }
+}
