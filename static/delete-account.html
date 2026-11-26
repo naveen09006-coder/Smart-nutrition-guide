@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Delete your NutriScan account</title>
+<style>body{font-family:Arial,sans-serif;max-width:420px;margin:24px auto;padding:0 16px;color:#1f2d3d}input,button{width:100%;box-sizing:border-box;padding:10px;margin:6px 0;font-size:15px}button{background:#c62828;color:#fff;border:0;border-radius:7px}</style></head><body>
+<h1>Delete your NutriScan account</h1>
+<p>This permanently removes your account, profile, weight history, meals, workouts and stored photos. Backup copies expire within 30 days.</p>
+<input id=u placeholder="Username" autocomplete="username"><input id=p type=password placeholder="Password" autocomplete="current-password">
+<button id=b>Delete my account permanently</button><p id=m role=status></p>
+<p>Forgot your password? Email <b>[support email]</b> to request deletion.</p>
+<script>
+const $=i=>document.getElementById(i);
+$("b").onclick=async()=>{if(!confirm("Delete permanently?"))return;
+const post=async(url,body,token)=>{const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw new Error(typeof d.detail==="string"?d.detail:"Request failed");return d};
+try{const l=await post("/api/auth/login",{username:$("u").value,password:$("p").value});await post("/api/me/delete",{password:$("p").value},l.token);$("m").textContent="Your account has been deleted."}catch(e){$("m").textContent=e.message}};
+</script></body></html>
